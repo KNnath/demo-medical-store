@@ -79,8 +79,8 @@ export default function Hero() {
         >
           <ThreeDHero fallbackSrc="/images/hero-fallback.jpg" />
           <div className="hero-stage-caption">
-            <span>Interactive 3D Studio</span>
-            <span>Move cursor to inspect</span>
+            <span>Bio-Molecular Helix</span>
+            <span>Drag to rotate · Click to pulse</span>
           </div>
         </motion.div>
       </div>
