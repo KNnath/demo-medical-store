@@ -1,0 +1,104 @@
+.about-hero {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.about-title {
+  margin-top: 1rem;
+  font-size: clamp(2.15rem, 3.8vw, 3.2rem);
+  line-height: 1.08;
+}
+
+.about-lead {
+  margin-top: 1.25rem;
+  font-size: 1.06rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 46ch;
+}
+
+.about-media {
+  position: relative;
+  aspect-ratio: 4 / 3.2;
+  background-color: var(--bg-studio);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.about-pillars {
+  padding-block: var(--section-py);
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.about-pillar-card {
+  padding: 2rem;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.about-pillar-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.about-pillar-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.about-qa {
+  padding-block: var(--section-py);
+}
+
+.about-qa-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.qa-steps {
+  border-top: 1px solid var(--border);
+}
+
+.qa-step {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 1.25rem;
+  padding-block: 1.65rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.qa-step-num {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--brand-green);
+}
+
+@media (max-width: 960px) {
+  .about-hero-grid,
+  .about-pillars-grid,
+  .about-qa-grid {
+    grid-template-columns: 1fr;
+  }
+}
