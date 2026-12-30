@@ -229,3 +229,14 @@
   grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
 }
+
+@media (max-width: 420px) {
+  .cart-drawer-header,
+  .cart-drawer-body,
+  .cart-drawer-footer {
+    padding-inline: 1.15rem;
+  }
+  .cart-footer-actions {
+    gap: 0.5rem;
+  }
+}

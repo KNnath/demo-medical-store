@@ -180,6 +180,7 @@
   flex-direction: column;
   gap: 1.25rem;
   border-top: 1px solid var(--border);
+  overflow-y: auto;
 }
 
 .mobile-nav-link {
@@ -197,5 +198,25 @@
   }
   .mobile-menu-btn {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-inner {
+    gap: 0.75rem;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+  .brand-name {
+    font-size: 0.92rem;
+  }
+  .brand-sub {
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+  }
+  .nav-actions {
+    gap: 0.25rem;
   }
 }

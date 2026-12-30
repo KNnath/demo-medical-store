@@ -84,7 +84,7 @@ export function EditorialHealthSection() {
               </div>
             </div>
 
-            <div style={{ display: "flex", gap: "1rem", marginTop: "0.5rem" }}>
+            <div style={{ display: "flex", gap: "1rem", marginTop: "0.5rem", flexWrap: "wrap", alignItems: "center" }}>
               <Link href="/about" className="btn btn-primary">
                 Read Our Clinical Approach <ArrowRight size={15} />
               </Link>

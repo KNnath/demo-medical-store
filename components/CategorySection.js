@@ -84,8 +84,7 @@ export default function CategorySection() {
           {/* 3. Personal Care */}
           <Link
             href={`/shop?category=${personal.slug}`}
-            className="cat-card-square"
-            style={{ gridColumn: "span 4" }}
+            className="cat-card-square cat-card-square-lg"
           >
             <div className="cat-square-media">
               <Image

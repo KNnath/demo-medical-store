@@ -171,3 +171,14 @@
     display: inline-flex;
   }
 }
+
+@media (max-width: 540px) {
+  .shop-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .sort-select {
+    flex: 1;
+    max-width: 220px;
+  }
+}

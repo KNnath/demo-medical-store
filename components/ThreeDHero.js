@@ -1,94 +1,52 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { Suspense, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Environment, Lightformer } from "@react-three/drei";
+import {
+  ContactShadows,
+  Environment,
+  Lightformer,
+  useTexture,
+} from "@react-three/drei";
 import * as THREE from "three";
+import { products } from "@/data/products";
 
 /**
- * Generates a high-resolution, print-sharp pharmaceutical paper label texture.
+ * Crops the front label region from an existing product image into a 1024x1024 CanvasTexture
+ * so it wraps cleanly onto a 3D bottle or jar without studio background margins.
  */
-function createLabelTexture({
-  brand,
-  title,
-  subtitle,
-  dosage,
-  bg = "#FAFBF8",
-  accent = "#176B4A",
-}) {
-  if (typeof document === "undefined") return null;
-  const canvas = document.createElement("canvas");
-  canvas.width = 1024;
-  canvas.height = 1024;
-  const ctx = canvas.getContext("2d");
+function useCroppedLabelTexture(imageSrc, crop) {
+  const sourceTexture = useTexture(imageSrc);
 
-  // Matte cotton paper base
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, 1024, 1024);
+  return useMemo(() => {
+    if (typeof document === "undefined" || !sourceTexture?.image) return null;
+    const img = sourceTexture.image;
+    const imgW = img.width || img.naturalWidth;
+    const imgH = img.height || img.naturalHeight;
+    if (!imgW || !imgH) return null;
 
-  // Subtle paper fiber grain
-  for (let i = 0; i < 6000; i++) {
-    const x = Math.random() * 1024;
-    const y = Math.random() * 1024;
-    ctx.fillStyle = i % 2 === 0 ? "rgba(23,37,31,0.022)" : "rgba(255,255,255,0.04)";
-    ctx.fillRect(x, y, 2, 2);
-  }
+    const canvas = document.createElement("canvas");
+    canvas.width = 1024;
+    canvas.height = 1024;
+    const ctx = canvas.getContext("2d");
 
-  // Outer fine editorial rule
-  ctx.strokeStyle = "#D8DFD9";
-  ctx.lineWidth = 3;
-  ctx.strokeRect(36, 36, 952, 952);
+    ctx.fillStyle = "#F3F2EC";
+    ctx.fillRect(0, 0, 1024, 1024);
 
-  // Brand header
-  ctx.fillStyle = accent;
-  ctx.fillRect(76, 86, 64, 5);
+    const sx = Math.round(crop.x * imgW);
+    const sy = Math.round(crop.y * imgH);
+    const sw = Math.round(crop.w * imgW);
+    const sh = Math.round(crop.h * imgH);
 
-  ctx.fillStyle = accent;
-  ctx.font = "600 26px 'Inter', -apple-system, sans-serif";
-  ctx.fillText(brand, 76, 146);
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, 1024, 1024);
 
-  // Horizontal divider
-  ctx.strokeStyle = "#E4EAE5";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(76, 184);
-  ctx.lineTo(948, 184);
-  ctx.stroke();
-
-  // Main formulation title
-  ctx.fillStyle = "#17251F";
-  ctx.font = "600 84px 'Plus Jakarta Sans', -apple-system, sans-serif";
-  ctx.fillText(title, 76, 360);
-
-  // Subtitle
-  ctx.fillStyle = "#5B6660";
-  ctx.font = "400 34px 'Inter', -apple-system, sans-serif";
-  ctx.fillText(subtitle, 76, 430);
-
-  // Dosage badge box
-  ctx.strokeStyle = accent;
-  ctx.lineWidth = 2.5;
-  ctx.strokeRect(76, 510, 360, 74);
-  ctx.fillStyle = accent;
-  ctx.font = "600 26px 'Inter', -apple-system, sans-serif";
-  ctx.fillText(dosage, 102, 557);
-
-  // Bottom clinical footer
-  ctx.strokeStyle = "#E4EAE5";
-  ctx.beginPath();
-  ctx.moveTo(76, 820);
-  ctx.lineTo(948, 820);
-  ctx.stroke();
-
-  ctx.fillStyle = "#78827C";
-  ctx.font = "500 22px monospace";
-  ctx.fillText("BATCH VA-0426   |   NABL ASSAYED   |   30 ML", 76, 885);
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 8;
-  return texture;
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = 8;
+    texture.needsUpdate = true;
+    return texture;
+  }, [sourceTexture, crop.x, crop.y, crop.w, crop.h]);
 }
 
 /**
@@ -158,21 +116,23 @@ function useSupplementJarGeometry() {
   }, []);
 }
 
-function AmberApothecaryBottle({ position = [-0.62, 0, 0.14], rotation = [0, 0.36, 0] }) {
+function AmberApothecaryBottle({
+  imageSrc,
+  position = [-0.62, 0, 0.14],
+  rotation = [0, 0.36, 0],
+}) {
   const bottleGeo = useApothecaryBottleGeometry();
-  const labelTex = useMemo(
-    () =>
-      createLabelTexture({
-        brand: "VERVE APOTHECARY",
-        title: "D3 + K2",
-        subtitle: "Liposomal Cholecalciferol",
-        dosage: "2000 IU  ·  MCT CARRIER",
-      }),
+  const labelTex = useCroppedLabelTexture(imageSrc, {
+    x: 0.345,
+    y: 0.42,
+    w: 0.31,
+    h: 0.39,
+  });
+
+  const ribs = useMemo(
+    () => Array.from({ length: 32 }, (_, i) => (i / 32) * Math.PI * 2),
     []
   );
-
-  // Subtle vertical ribs on the screw cap
-  const ribs = useMemo(() => Array.from({ length: 32 }, (_, i) => (i / 32) * Math.PI * 2), []);
 
   return (
     <group position={position} rotation={rotation}>
@@ -193,7 +153,7 @@ function AmberApothecaryBottle({ position = [-0.62, 0, 0.14], rotation = [0, 0.3
         />
       </mesh>
 
-      {/* Inner Golden Oil Liquid Core (adds depth & realism through glass) */}
+      {/* Inner Golden Oil Liquid Core */}
       <mesh position={[0, 0.44, 0]}>
         <cylinderGeometry args={[0.375, 0.375, 0.72, 48]} />
         <meshPhysicalMaterial
@@ -233,13 +193,13 @@ function AmberApothecaryBottle({ position = [-0.62, 0, 0.14], rotation = [0, 0.3
         ))}
       </group>
 
-      {/* Matte Cotton Wrap Label */}
+      {/* Product Image Wrap Label */}
       {labelTex && (
         <mesh position={[0, 0.52, 0]} rotation={[0, -Math.PI / 2, 0]}>
-          <cylinderGeometry args={[0.4275, 0.4275, 0.68, 64, 1, true, -1.5, 3.0]} />
+          <cylinderGeometry args={[0.4275, 0.4275, 0.68, 64, 1, true, -1.35, 2.7]} />
           <meshStandardMaterial
             map={labelTex}
-            roughness={0.86}
+            roughness={0.84}
             metalness={0.0}
             envMapIntensity={0.65}
           />
@@ -249,19 +209,18 @@ function AmberApothecaryBottle({ position = [-0.62, 0, 0.14], rotation = [0, 0.3
   );
 }
 
-function ClinicalJar({ position = [0.58, 0, -0.2], rotation = [0, -0.44, 0] }) {
+function ClinicalJar({
+  imageSrc,
+  position = [0.58, 0, -0.2],
+  rotation = [0, -0.44, 0],
+}) {
   const jarGeo = useSupplementJarGeometry();
-  const labelTex = useMemo(
-    () =>
-      createLabelTexture({
-        brand: "VERVE CLINICAL",
-        title: "CALMA",
-        subtitle: "Magnesium Bisglycinate",
-        dosage: "400 MG  ·  90 CAPSULES",
-        bg: "#FFFFFF",
-      }),
-    []
-  );
+  const labelTex = useCroppedLabelTexture(imageSrc, {
+    x: 0.305,
+    y: 0.41,
+    w: 0.39,
+    h: 0.36,
+  });
 
   return (
     <group position={position} rotation={rotation}>
@@ -293,13 +252,13 @@ function ClinicalJar({ position = [0.58, 0, -0.2], rotation = [0, -0.44, 0] }) {
         <meshStandardMaterial color="#155D40" roughness={0.42} metalness={0.05} />
       </mesh>
 
-      {/* Crisp Clinical Label */}
+      {/* Product Image Wrap Label */}
       {labelTex && (
         <mesh position={[0, 0.43, 0]} rotation={[0, -Math.PI / 2, 0]}>
           <cylinderGeometry args={[0.4825, 0.4825, 0.56, 64, 1, true, -1.35, 2.7]} />
           <meshStandardMaterial
             map={labelTex}
-            roughness={0.85}
+            roughness={0.84}
             metalness={0.0}
             envMapIntensity={0.65}
           />
@@ -309,19 +268,18 @@ function ClinicalJar({ position = [0.58, 0, -0.2], rotation = [0, -0.44, 0] }) {
   );
 }
 
-function SerumDropperBottle({ position = [0.08, 0, 0.58], rotation = [0, 0.18, 0] }) {
+function SerumDropperBottle({
+  imageSrc,
+  position = [0.08, 0, 0.58],
+  rotation = [0, 0.18, 0],
+}) {
   const serumGeo = useSerumBottleGeometry();
-  const labelTex = useMemo(
-    () =>
-      createLabelTexture({
-        brand: "VERVE DERMA",
-        title: "B5 + ZN",
-        subtitle: "10% Niacinamide Serum",
-        dosage: "PH 5.5  ·  BARRIER CARE",
-        bg: "#F8FAF7",
-      }),
-    []
-  );
+  const labelTex = useCroppedLabelTexture(imageSrc, {
+    x: 0.42,
+    y: 0.52,
+    w: 0.16,
+    h: 0.25,
+  });
 
   return (
     <group position={position} rotation={rotation}>
@@ -372,13 +330,13 @@ function SerumDropperBottle({ position = [0.08, 0, 0.58], rotation = [0, 0.18, 0
         <meshStandardMaterial color="#FFFFFF" roughness={0.62} metalness={0.0} />
       </mesh>
 
-      {/* Minimalist Wrap Label */}
+      {/* Product Image Wrap Label */}
       {labelTex && (
         <mesh position={[0, 0.38, 0]} rotation={[0, -Math.PI / 2, 0]}>
-          <cylinderGeometry args={[0.282, 0.282, 0.44, 48, 1, true, -1.4, 2.8]} />
+          <cylinderGeometry args={[0.282, 0.282, 0.44, 48, 1, true, -1.1, 2.2]} />
           <meshStandardMaterial
             map={labelTex}
-            roughness={0.86}
+            roughness={0.84}
             metalness={0.0}
             envMapIntensity={0.65}
           />
@@ -388,15 +346,23 @@ function SerumDropperBottle({ position = [0.08, 0, 0.58], rotation = [0, 0.18, 0
   );
 }
 
-function SceneRig() {
+function SceneRig({ bottleImages }) {
   const groupRef = useRef(null);
 
   useFrame((state) => {
     if (!groupRef.current) return;
     const targetX = state.pointer.y * 0.06;
     const targetY = state.pointer.x * 0.18;
-    groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetX, 0.04);
-    groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetY, 0.04);
+    groupRef.current.rotation.x = THREE.MathUtils.lerp(
+      groupRef.current.rotation.x,
+      targetX,
+      0.04
+    );
+    groupRef.current.rotation.y = THREE.MathUtils.lerp(
+      groupRef.current.rotation.y,
+      targetY,
+      0.04
+    );
   });
 
   return (
@@ -407,9 +373,9 @@ function SceneRig() {
         <meshStandardMaterial color="#EAEFEA" roughness={0.88} metalness={0.02} />
       </mesh>
 
-      <AmberApothecaryBottle />
-      <ClinicalJar />
-      <SerumDropperBottle />
+      <AmberApothecaryBottle imageSrc={bottleImages.vitaminD3} />
+      <ClinicalJar imageSrc={bottleImages.magnesium} />
+      <SerumDropperBottle imageSrc={bottleImages.serum} />
 
       <ContactShadows
         position={[0, 0.002, 0]}
@@ -439,6 +405,16 @@ function checkWebGLSupport() {
 
 export default function ThreeDHero({ fallbackSrc = "/images/hero-fallback.jpg" }) {
   const [webglSupported] = useState(checkWebGLSupport);
+
+  const bottleImages = useMemo(() => {
+    const byId = (id, fallback) =>
+      products.find((p) => p.id === id)?.image || fallback;
+    return {
+      vitaminD3: byId("va-d3k2-01", "/images/prod-vitamin-d3.jpg"),
+      magnesium: byId("va-mag-02", "/images/prod-magnesium.jpg"),
+      serum: byId("va-ser-03", "/images/prod-serum.jpg"),
+    };
+  }, []);
 
   if (!webglSupported) {
     return (
@@ -506,7 +482,9 @@ export default function ThreeDHero({ fallbackSrc = "/images/hero-fallback.jpg" }
         />
       </Environment>
 
-      <SceneRig />
+      <Suspense fallback={null}>
+        <SceneRig bottleImages={bottleImages} />
+      </Suspense>
     </Canvas>
   );
 }

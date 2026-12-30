@@ -53,7 +53,11 @@
     padding: 1.35rem 1rem;
     border-bottom: 1px solid var(--border);
   }
-  .trust-cell:nth-child(2n) {
+  .trust-cell:nth-child(odd) {
+    padding-left: 0;
+  }
+  .trust-cell:nth-child(even) {
+    padding-right: 0;
     border-right: none;
   }
   .trust-cell:nth-last-child(-n+2) {
@@ -65,7 +69,9 @@
   .trust-grid {
     grid-template-columns: 1fr;
   }
-  .trust-cell {
+  .trust-cell,
+  .trust-cell:nth-child(odd),
+  .trust-cell:nth-child(even) {
     padding: 1.15rem 0;
     border-right: none;
   }

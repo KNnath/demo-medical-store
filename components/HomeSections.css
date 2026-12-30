@@ -193,6 +193,13 @@
   .why-list {
     grid-template-columns: 1fr;
   }
+  .why-item {
+    padding: 1.5rem 1.25rem;
+  }
+  .editorial-note-row {
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+  }
   .newsletter-form {
     flex-direction: column;
     padding: 0.65rem;
