@@ -1,0 +1,272 @@
+.clinic-owner-section {
+  padding-block: var(--section-py);
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border);
+}
+
+.owner-card {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+}
+
+.owner-photo-col {
+  background-color: var(--bg-studio);
+  border-right: 1px solid var(--border);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.owner-photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.8;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: var(--bg-primary);
+}
+
+.owner-photo-img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.owner-verified-pill {
+  position: absolute;
+  bottom: 0.85rem;
+  left: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--brand-green);
+}
+
+.owner-details-col {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.owner-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.owner-role-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-green);
+}
+
+.owner-name {
+  margin-top: 0.35rem;
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 500;
+}
+
+.owner-qual {
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.license-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--light-green);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-xs);
+  color: var(--brand-green);
+}
+
+.license-seal-label {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+}
+
+.license-seal-num {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.owner-bio {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.68;
+  max-width: 68ch;
+}
+
+.license-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.license-cell {
+  padding: 0.9rem 1rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.license-key {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.license-val {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.owner-contact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  padding-top: 0.5rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.owner-contact-bar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Clinic Members */
+.clinic-members-wrap {
+  margin-top: 2.5rem;
+}
+
+.clinic-members-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--brand-green);
+  margin-bottom: 1.1rem;
+}
+
+.clinic-members-head h3 {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.clinic-members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.member-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  align-items: flex-start;
+}
+
+.member-avatar {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: var(--bg-studio);
+}
+
+.member-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.member-role {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand-green);
+}
+
+.member-name {
+  font-size: 1.02rem;
+  font-weight: 500;
+}
+
+.member-qual {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.member-reg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-top: 0.15rem;
+}
+
+.member-bio {
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+@media (max-width: 960px) {
+  .owner-card {
+    grid-template-columns: 1fr;
+  }
+  .owner-photo-col {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .owner-photo-frame {
+    max-width: 320px;
+    margin-inline: auto;
+  }
+  .license-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .license-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,114 @@
+.whatsapp-section {
+  padding-block: var(--section-py);
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.whatsapp-card {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border);
+}
+
+.whatsapp-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+.whatsapp-title {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  font-weight: 500;
+  max-width: 18ch;
+}
+
+.whatsapp-desc {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 54ch;
+}
+
+.whatsapp-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  width: 100%;
+}
+
+.wa-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.wa-step svg {
+  color: var(--brand-green);
+}
+
+.whatsapp-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.wa-hours {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.whatsapp-qr-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.75rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.qr-frame {
+  padding: 1rem;
+  background-color: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+}
+
+.qr-caption {
+  margin-top: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.qr-subcaption {
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  color: var(--brand-green);
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .whatsapp-card {
+    grid-template-columns: 1fr;
+  }
+}

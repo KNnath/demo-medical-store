@@ -117,6 +117,21 @@
   gap: 0.45rem;
 }
 
+.profile-initials-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--brand-green);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
 .cart-badge {
   display: inline-flex;
   align-items: center;

@@ -21,13 +21,14 @@ export async function generateMetadata({ params }) {
 
 export default async function ProductPage({ params }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = getProductBySlug(slug) || null;
+  const related = product ? getRelatedProducts(product, 4) : [];
 
-  if (!product) {
-    notFound();
-  }
-
-  const related = getRelatedProducts(product, 4);
-
-  return <ProductDetailClient product={product} related={related} />;
+  return (
+    <ProductDetailClient
+      slug={slug}
+      initialProduct={product}
+      initialRelated={related}
+    />
+  );
 }

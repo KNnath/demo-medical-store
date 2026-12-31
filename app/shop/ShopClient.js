@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { products } from "@/data/products";
+import { useStore } from "@/context/StoreContext";
 import { categories } from "@/data/categories";
 import ProductGrid from "@/components/ProductGrid";
 import "./shop.css";
@@ -16,6 +16,7 @@ const priceRanges = [
 ];
 
 export default function ShopClient() {
+  const { products } = useStore();
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -60,7 +61,7 @@ export default function ShopClient() {
       return [...list].sort((a, b) => b.rating - a.rating);
     }
     return list;
-  }, [selectedCategory, searchQuery, priceRange, rxFilter, sortBy]);
+  }, [products, selectedCategory, searchQuery, priceRange, rxFilter, sortBy]);
 
   const resetFilters = () => {
     setSelectedCategory("all");

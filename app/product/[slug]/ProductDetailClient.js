@@ -13,15 +13,65 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+import { useStore } from "@/context/StoreContext";
 import ProductGrid from "@/components/ProductGrid";
 import "./product.css";
 
-export default function ProductDetailClient({ product, related }) {
+export default function ProductDetailClient({
+  slug,
+  initialProduct,
+  initialRelated = [],
+}) {
   const { addItem } = useCart();
+  const { hydrated, getProductBySlug, getRelatedProducts } = useStore();
+
+  const liveProduct = getProductBySlug(slug);
+  const product = liveProduct || initialProduct;
+  const related = liveProduct
+    ? getRelatedProducts(liveProduct, 4)
+    : initialRelated;
+
+  if (!product && hydrated) {
+    return (
+      <div className="container" style={{ paddingBlock: "5rem", textAlign: "center" }}>
+        <h1 className="section-title" style={{ marginInline: "auto" }}>
+          Formulation not found
+        </h1>
+        <p style={{ marginTop: "0.75rem", color: "var(--text-secondary)" }}>
+          This product may have been removed or its slug was updated.
+        </p>
+        <Link href="/shop" className="btn btn-primary" style={{ marginTop: "1.5rem" }}>
+          Browse Dispensary Catalogue
+        </Link>
+      </div>
+    );
+  }
+
+  if (!product) {
+    return (
+      <div className="container" style={{ paddingBlock: "5rem" }}>
+        Loading formulation...
+      </div>
+    );
+  }
+
+  return (
+    <ProductDetailInner
+      key={product.id}
+      product={product}
+      related={related}
+      addItem={addItem}
+    />
+  );
+}
+
+function ProductDetailInner({ product, related, addItem }) {
   const images = product.gallery?.length ? product.gallery : [product.image];
   const [activeImage, setActiveImage] = useState(images[0]);
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState("ingredients");
+  const stockCount = product.stock ?? 0;
+  const isOutOfStock = stockCount <= 0;
 
   return (
     <>
@@ -54,6 +104,7 @@ export default function ProductDetailClient({ product, related }) {
               alt={product.name}
               fill
               priority
+              unoptimized={activeImage?.startsWith("data:") || activeImage?.startsWith("http")}
               sizes="(max-width: 960px) 100vw, 50vw"
               className="pdp-stage-img"
             />
@@ -73,6 +124,7 @@ export default function ProductDetailClient({ product, related }) {
                     src={img}
                     alt={`${product.name} view ${i + 1}`}
                     fill
+                    unoptimized={img?.startsWith("data:") || img?.startsWith("http")}
                     sizes="78px"
                     style={{ objectFit: "cover" }}
                   />
@@ -99,15 +151,31 @@ export default function ProductDetailClient({ product, related }) {
 
           <div className="pdp-price-block">
             <span className="pdp-price price-num">
-              ₹{product.price.toLocaleString("en-IN")}
+              ₹{Number(product.price).toLocaleString("en-IN")}
             </span>
             {product.previousPrice && (
               <span className="pdp-prev-price price-num">
-                ₹{product.previousPrice.toLocaleString("en-IN")}
+                ₹{Number(product.previousPrice).toLocaleString("en-IN")}
               </span>
             )}
             <span className="pdp-tax-tag">
               {product.volume} · Incl. of all taxes
+            </span>
+          </div>
+
+          <div style={{ marginTop: "-0.35rem" }}>
+            <span
+              className={`product-stock-badge ${
+                isOutOfStock ? "out" : stockCount <= 8 ? "low" : "in"
+              }`}
+              style={{ fontSize: "0.8rem", padding: "0.28rem 0.7rem" }}
+            >
+              <span className="stock-dot" aria-hidden="true" />
+              {isOutOfStock
+                ? "Currently Out of Stock"
+                : stockCount <= 8
+                ? `Low Stock · Only ${stockCount} units available`
+                : `Available Stock: ${stockCount} units ready to dispatch`}
             </span>
           </div>
 
@@ -150,7 +218,8 @@ export default function ProductDetailClient({ product, related }) {
               <button
                 type="button"
                 className="pdp-qty-btn"
-                onClick={() => setQuantity((q) => q + 1)}
+                disabled={isOutOfStock || quantity >= stockCount}
+                onClick={() => setQuantity((q) => Math.min(stockCount, q + 1))}
                 aria-label="Increase quantity"
               >
                 <Plus size={15} />
@@ -160,10 +229,13 @@ export default function ProductDetailClient({ product, related }) {
             <button
               type="button"
               className="btn btn-primary pdp-add-btn"
+              disabled={isOutOfStock}
               onClick={() => addItem(product, quantity)}
             >
               <ShoppingBag size={16} />
-              {product.prescriptionRequired
+              {isOutOfStock
+                ? "Out of Stock"
+                : product.prescriptionRequired
                 ? "Add for Rx Verification"
                 : "Add to Bag"}
             </button>

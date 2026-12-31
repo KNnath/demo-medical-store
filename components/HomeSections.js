@@ -4,13 +4,15 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
-import { products } from "@/data/products";
+import { useStore } from "@/context/StoreContext";
 import ProductGrid from "./ProductGrid";
 import { FadeReveal } from "./MotionPrimitives";
 import "./HomeSections.css";
 
 export function FeaturedProductsSection() {
+  const { products } = useStore();
   const featured = products.filter((p) => p.featured).slice(0, 8);
+  const displayProducts = featured.length > 0 ? featured : products.slice(0, 8);
 
   return (
     <section className="featured-section">
@@ -29,7 +31,7 @@ export function FeaturedProductsSection() {
           </div>
         </FadeReveal>
 
-        <ProductGrid products={featured} columns={4} />
+        <ProductGrid products={displayProducts} columns={4} />
       </div>
     </section>
   );
@@ -194,6 +196,7 @@ export function NewsletterSection() {
               id="newsletter-email"
               type="email"
               required
+              suppressHydrationWarning
               className="newsletter-input"
               placeholder="Enter your email address"
               value={email}

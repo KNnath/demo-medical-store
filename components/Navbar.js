@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Search, User, ShoppingBag, Menu, X, ArrowRight } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCart } from "@/context/CartContext";
+import { useAuth } from "@/context/AuthContext";
 import "./Navbar.css";
 
 const navItems = [
@@ -21,6 +22,12 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { itemCount, openCart, hydrated } = useCart();
+  const {
+    hydrated: authHydrated,
+    isLoggedIn,
+    currentUser,
+    isAdmin,
+  } = useAuth();
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -98,11 +105,33 @@ export default function Navbar() {
             </button>
 
             <Link
-              href="/contact"
-              className="icon-btn"
-              aria-label="Patient account and consultation"
+              href={authHydrated && isLoggedIn ? "/profile" : "/login"}
+              className={`icon-btn profile-nav-btn ${
+                authHydrated && isLoggedIn ? "logged-in" : ""
+              }`}
+              aria-label={
+                authHydrated && isLoggedIn && currentUser
+                  ? `Profile: ${currentUser.name}`
+                  : "Sign in to your account"
+              }
+              title={
+                authHydrated && isLoggedIn && currentUser
+                  ? `${currentUser.name} (${isAdmin ? "Admin" : "User"})`
+                  : "Sign In / Register"
+              }
             >
-              <User size={19} strokeWidth={1.6} />
+              {authHydrated && isLoggedIn && currentUser ? (
+                <span className="profile-initials-pill">
+                  {currentUser.name
+                    .split(" ")
+                    .map((n) => n[0])
+                    .join("")
+                    .slice(0, 2)
+                    .toUpperCase()}
+                </span>
+              ) : (
+                <User size={19} strokeWidth={1.6} />
+              )}
             </Link>
 
             <button
@@ -182,6 +211,15 @@ export default function Navbar() {
               onClick={() => setMobileOpen(false)}
             >
               Shopping Bag ({hydrated ? itemCount : 0})
+            </Link>
+            <Link
+              href={authHydrated && isLoggedIn ? "/profile" : "/login"}
+              className="mobile-nav-link"
+              onClick={() => setMobileOpen(false)}
+            >
+              {authHydrated && isLoggedIn && currentUser
+                ? `Profile (${currentUser.name})`
+                : "Sign In / Register"}
             </Link>
           </motion.div>
         )}
